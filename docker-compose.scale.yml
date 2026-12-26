@@ -1,0 +1,50 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "80"
+    networks: [appnet]
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: http://api:5000
+  api:
+    build: ./api
+    ports:
+      - "5000:5000"
+    networks: [appnet]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secret}
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secret}
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [appnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+networks:
+  appnet:
+    driver: bridge
+volumes:
+  pgdata:
+    driver: local

@@ -73,15 +73,8 @@ Retour au mode normal :
 docker compose -f docker-compose.scale.yml down
 docker compose up -d
 ```
+<img width="299" height="112" alt="image" src="https://github.com/user-attachments/assets/0faaa2d8-8c7f-4f8c-836c-93169696fd57" />
+<img width="330" height="104" alt="image" src="https://github.com/user-attachments/assets/71f8b369-5ccd-484a-af0c-e7465a403d03" />
 
-## Configuration
-Le mot de passe de démonstration est secret, à remplacer pour tout autre usage. Copier .env.example en .env et choisir une nouvelle valeur avant le premier démarrage. Sur une base déjà initialisée, changer le mot de passe SQL du rôle PostgreSQL également : recréer le conteneur ne modifie pas automatiquement les identifiants existants.
 
-## Vérifications locales sans Docker
-```bash
-python -m unittest discover -s tests -v
-node web/preview.js
-```
-Le second programme est un aperçu local du message Web partagé, sans Express.
-Les tests unitaires contrôlent les réponses de la logique Python et la requête SQL avec un mock.
-Docker, Flask et PostgreSQL n'ont pas été exécutés dans l'environnement de création de cette archive. Les commandes Compose ci-dessus permettent de vérifier le déploiement réel.
+
